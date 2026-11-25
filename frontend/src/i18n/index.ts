@@ -4,7 +4,10 @@ import { initReactI18next } from "react-i18next";
 import en from "./en.json";
 import ur from "./ur.json";
 
-const savedLang = typeof window !== "undefined" ? localStorage.getItem("lexpk_lang") || "en" : "en";
+const savedLang =
+  typeof window !== "undefined" && typeof window.localStorage?.getItem === "function"
+    ? window.localStorage.getItem("lexpk_lang") || "en"
+    : "en";
 
 i18n.use(initReactI18next).init({
   resources: {
@@ -23,8 +26,8 @@ export function applyDocumentDirection(lang: string) {
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ur" ? "rtl" : "ltr";
   }
-  if (typeof window !== "undefined") {
-    localStorage.setItem("lexpk_lang", lang);
+  if (typeof window !== "undefined" && typeof window.localStorage?.setItem === "function") {
+    window.localStorage.setItem("lexpk_lang", lang);
   }
 }
 

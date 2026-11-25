@@ -14,8 +14,8 @@ const ThemeContext = createContext<ThemeContextValue>({
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setTheme] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "light";
-    return (localStorage.getItem("lexpk_theme") as Theme) || "light";
+    if (typeof window === "undefined" || typeof window.localStorage?.getItem !== "function") return "light";
+    return (window.localStorage.getItem("lexpk_theme") as Theme) || "light";
   });
 
   useEffect(() => {
@@ -25,7 +25,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     } else {
       root.classList.remove("dark");
     }
-    localStorage.setItem("lexpk_theme", theme);
+    if (typeof window !== "undefined" && typeof window.localStorage?.setItem === "function") {
+      window.localStorage.setItem("lexpk_theme", theme);
+    }
   }, [theme]);
 
   const toggleTheme = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));

@@ -19,27 +19,32 @@ export interface AuthTokens {
 }
 
 export function getAccessToken(): string | null {
-  return localStorage.getItem("lexpk_access_token");
+  if (typeof window === "undefined" || typeof window.localStorage?.getItem !== "function") return null;
+  return window.localStorage.getItem("lexpk_access_token");
 }
 
 export function getRefreshToken(): string | null {
-  return localStorage.getItem("lexpk_refresh_token");
+  if (typeof window === "undefined" || typeof window.localStorage?.getItem !== "function") return null;
+  return window.localStorage.getItem("lexpk_refresh_token");
 }
 
 export function setSessionTokens(tokens: AuthTokens) {
-  localStorage.setItem("lexpk_access_token", tokens.access_token);
-  localStorage.setItem("lexpk_refresh_token", tokens.refresh_token);
-  localStorage.setItem("lexpk_user", JSON.stringify(tokens.user));
+  if (typeof window === "undefined" || typeof window.localStorage?.setItem !== "function") return;
+  window.localStorage.setItem("lexpk_access_token", tokens.access_token);
+  window.localStorage.setItem("lexpk_refresh_token", tokens.refresh_token);
+  window.localStorage.setItem("lexpk_user", JSON.stringify(tokens.user));
 }
 
 export function clearSessionTokens() {
-  localStorage.removeItem("lexpk_access_token");
-  localStorage.removeItem("lexpk_refresh_token");
-  localStorage.removeItem("lexpk_user");
+  if (typeof window === "undefined" || typeof window.localStorage?.removeItem !== "function") return;
+  window.localStorage.removeItem("lexpk_access_token");
+  window.localStorage.removeItem("lexpk_refresh_token");
+  window.localStorage.removeItem("lexpk_user");
 }
 
 export function getStoredUser(): User | null {
-  const raw = localStorage.getItem("lexpk_user");
+  if (typeof window === "undefined" || typeof window.localStorage?.getItem !== "function") return null;
+  const raw = window.localStorage.getItem("lexpk_user");
   if (!raw) return null;
   try {
     return JSON.parse(raw) as User;
