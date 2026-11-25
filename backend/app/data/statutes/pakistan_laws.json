@@ -1,0 +1,90 @@
+[
+  {
+    "id": "ca1872-s10",
+    "act": "Contract Act 1872",
+    "section": "Section 10",
+    "title": "What agreements are contracts",
+    "keywords": ["contract", "agreement", "free consent", "lawful consideration", "competent", "minor", "void", "معاہدہ", "رضامندی"],
+    "summary": "All agreements are contracts if they are made by the free consent of parties competent to contract, for a lawful consideration and with a lawful object, and are not hereby expressly declared to be void."
+  },
+  {
+    "id": "ca1872-s23",
+    "act": "Contract Act 1872",
+    "section": "Section 23",
+    "title": "What considerations and objects are lawful",
+    "keywords": ["lawful", "illegal", "public policy", "fraud", "consideration", "void", "غیر قانونی"],
+    "summary": "The consideration or object of an agreement is lawful unless it is forbidden by law, defeats the provisions of any law, is fraudulent, involves injury to person or property, or is opposed to public policy."
+  },
+  {
+    "id": "ca1872-s73",
+    "act": "Contract Act 1872",
+    "section": "Section 73",
+    "title": "Compensation for loss or damage caused by breach of contract",
+    "keywords": ["breach", "damages", "compensation", "loss", "notice", "termination", "ہرجانہ", "خلاف ورزی"],
+    "summary": "When a contract has been broken, the party who suffers by such breach is entitled to receive compensation for any loss or damage caused which naturally arose in the usual course of things from such breach."
+  },
+  {
+    "id": "tpa1882-s54",
+    "act": "Transfer of Property Act 1882",
+    "section": "Section 54",
+    "title": "Sale of immovable property",
+    "keywords": ["sale", "immovable property", "registered instrument", "transfer", "ownership", "فروخت", "جائیداد"],
+    "summary": "Transfer of ownership in immovable property of value 100 rupees and upwards can be made only by a registered instrument; a contract for sale does not of itself create any interest or charge on such property."
+  },
+  {
+    "id": "tpa1882-s106",
+    "act": "Transfer of Property Act 1882",
+    "section": "Section 106",
+    "title": "Duration of certain leases in absence of written contract",
+    "keywords": ["lease", "notice", "termination", "month to month", "15 days", "6 months", "لیز", "نوٹس"],
+    "summary": "In the absence of a contract or local law to the contrary, a lease of immovable property for agricultural or manufacturing purposes is terminable by six months' notice, and a lease for any other purpose by fifteen days' notice."
+  },
+  {
+    "id": "sra1877-s12",
+    "act": "Specific Relief Act 1877",
+    "section": "Section 12",
+    "title": "Cases in which specific performance enforceable",
+    "keywords": ["specific performance", "injunction", "relief", "breach", "court", "عدالت"],
+    "summary": "The specific performance of any contract may in the discretion of the Court be enforced when there exists no standard for ascertaining the actual damage or when pecuniary compensation would not afford adequate relief."
+  },
+  {
+    "id": "sa1899-s35",
+    "act": "Stamp Act 1899",
+    "section": "Section 35 & Schedule I",
+    "title": "Instruments not duly stamped inadmissible in evidence",
+    "keywords": ["stamp", "stamp duty", "e-stamp", "admissible", "evidence", "penalty", "اسٹامپ", "ڈیوٹی"],
+    "summary": "No instrument chargeable with duty shall be admitted in evidence for any purpose unless such instrument is duly stamped on provincial e-stamp paper according to Schedule I (e.g., Article 5 for agreements, Article 35 for leases, Article 48 for power of attorney)."
+  },
+  {
+    "id": "ra1908-s17",
+    "act": "Registration Act 1908",
+    "section": "Section 17 & Section 49",
+    "title": "Documents of which registration is compulsory",
+    "keywords": ["registration", "sub-registrar", "lease", "power of attorney", "immovable", "رجسٹریشن"],
+    "summary": "Leases of immovable property from year to year or for any term exceeding one year, and non-testamentary instruments transferring rights in immovable property of PKR 100 or upwards, require compulsory registration under Section 17; unregistered documents cannot affect immovable property under Section 49."
+  },
+  {
+    "id": "ca2017-s14",
+    "act": "Companies Act 2017",
+    "section": "Section 14 & Section 16",
+    "title": "Incorporation and Memorandum of Association",
+    "keywords": ["company", "secp", "incorporation", "memorandum", "articles", "director", "کمپنی"],
+    "summary": "Any three or more persons (for a public company) or two or more (for a private company, or one for a single-member company) may form a company by subscribing to a memorandum of association and registering with SECP."
+  },
+  {
+    "id": "prpa2009-s5",
+    "act": "Punjab Rented Premises Act 2009",
+    "section": "Sections 5, 6 & 15",
+    "title": "Tenancy agreement, Rent Registrar, and eviction grounds",
+    "keywords": ["punjab", "rent", "rental", "tenancy", "landlord", "tenant", "eviction", "rent registrar", "کرایہ", "پنجاب"],
+    "summary": "Under Section 5, a landlord shall not let out premises except by a written tenancy agreement. Under Section 6, particulars must be registered with the Rent Registrar. Section 15 sets out grounds for eviction before the Rent Tribunal (expiry of period, default in rent, subletting without consent)."
+  },
+  {
+    "id": "srpo1979-s15",
+    "act": "Sindh Rented Premises Ordinance 1979",
+    "section": "Sections 5 & 15",
+    "title": "Written agreement and application for ejectment in Sindh",
+    "keywords": ["sindh", "karachi", "rent", "tenancy", "landlord", "tenant", "ejectment", "سندھ", "کراچی"],
+    "summary": "Under Section 5, an agreement by which a landlord lets out any premises to a tenant shall be in writing and attested by the Rent Controller or Notary/Oath Commissioner. Section 15 governs eviction on grounds including default in rent payment or bona fide personal need."
+  }
+]
