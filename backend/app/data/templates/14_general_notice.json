@@ -1,0 +1,32 @@
+{
+  "slug": "general-notice",
+  "category": "notices",
+  "title_en": "General Formal Notice",
+  "title_ur": "عمومی رسمی نوٹس",
+  "description_en": "Customizable formal notice for society, partnership, or statutory communications.",
+  "description_ur": "عمومی رسمی، سوسائٹی یا کاروباری اطلاع نامہ۔",
+  "stamp_duty_reminder_en": "Keep a signed copy and proof of dispatch for your records.",
+  "stamp_duty_reminder_ur": "دستخط شدہ نقل اور ترسیل کی رسید اپنے ریکارڈ کے لیے محفوظ رکھیں۔",
+  "steps": [
+    {"id": "header", "title_en": "Sender & Recipient", "title_ur": "فریقین"},
+    {"id": "body", "title_en": "Notice Content", "title_ur": "نوٹس کا متن"}
+  ],
+  "fields": [
+    {"key": "city", "step": "header", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Lahore"},
+    {"key": "notice_date", "step": "header", "type": "date", "required": true, "label_en": "Date", "label_ur": "تاریخ"},
+    {"key": "sender_name", "step": "header", "type": "text", "required": true, "label_en": "Sender", "label_ur": "مرسل"},
+    {"key": "recipient_name", "step": "header", "type": "text", "required": true, "label_en": "Recipient", "label_ur": "مرسل الیہ"},
+    {"key": "subject", "step": "body", "type": "text", "required": true, "label_en": "Subject", "label_ur": "عنوان"},
+    {"key": "notice_body", "step": "body", "type": "textarea", "required": true, "label_en": "Notice Details", "label_ur": "نوٹس کی تفصیل"}
+  ],
+  "preamble_en": "GENERAL NOTICE — {{ city }}, {{ notice_date }}. Subject: {{ subject }}. From: {{ sender_name }} To: {{ recipient_name }}.",
+  "preamble_ur": "عمومی نوٹس — {{ city }}، مورخہ {{ notice_date }}۔ عنوان: {{ subject }}۔ از طرف: {{ sender_name }} بنام: {{ recipient_name }}۔",
+  "clauses": [
+    {
+      "heading_en": "Notice Statement",
+      "heading_ur": "متنِ نوٹس",
+      "body_en": "{{ notice_body }}",
+      "body_ur": "{{ notice_body }}"
+    }
+  ]
+}

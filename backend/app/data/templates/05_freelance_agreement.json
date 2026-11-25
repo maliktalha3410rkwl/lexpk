@@ -1,0 +1,39 @@
+{
+  "slug": "freelance-agreement",
+  "category": "commercial",
+  "title_en": "Freelance Agreement",
+  "title_ur": "فری لانس معاہدہ",
+  "description_en": "Independent contractor agreement covering deliverables, IP transfer, and milestone payments in PKR.",
+  "description_ur": "آزاد کنٹریکٹر کے لیے کام، دانشورانہ ملکیت اور ادائیگی کے مراحل کا معاہدہ۔",
+  "stamp_duty_reminder_en": "Execute on provincial e-stamp paper for enforceability under Pakistani contract law.",
+  "stamp_duty_reminder_ur": "قانونی نفاذ کے لیے صوبائی ای اسٹامپ پیپر پر تحریر کرنا بہتر ہے۔",
+  "steps": [
+    {"id": "parties", "title_en": "Client & Freelancer", "title_ur": "کلائنٹ اور فری لانسر"},
+    {"id": "project", "title_en": "Deliverables & Payment", "title_ur": "کام اور معاوضہ"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Islamabad"},
+    {"key": "agreement_date", "step": "parties", "type": "date", "required": true, "label_en": "Agreement Date", "label_ur": "معاہدے کی تاریخ"},
+    {"key": "client_name", "step": "parties", "type": "text", "required": true, "label_en": "Client Name", "label_ur": "کلائنٹ کا نام"},
+    {"key": "freelancer_name", "step": "parties", "type": "text", "required": true, "label_en": "Freelancer Name", "label_ur": "فری لانسر کا نام"},
+    {"key": "deliverables", "step": "project", "type": "textarea", "required": true, "label_en": "Project Deliverables", "label_ur": "پروجیکٹ کی تفصیل"},
+    {"key": "total_fee_pkr", "step": "project", "type": "currency_pkr", "required": true, "label_en": "Project Fee (PKR)", "label_ur": "پروجیکٹ فیس (روپے)", "validation": {"min": 500}},
+    {"key": "due_date", "step": "project", "type": "date", "required": true, "label_en": "Delivery Due Date", "label_ur": "تکمیل کی آخری تاریخ"}
+  ],
+  "preamble_en": "This Freelance Agreement is entered into at {{ city }} on {{ agreement_date }} between {{ client_name }} ('Client') and {{ freelancer_name }} ('Freelancer').",
+  "preamble_ur": "یہ فری لانس معاہدہ بمقام {{ city }} مورخہ {{ agreement_date }} کو {{ client_name }} (کلائنٹ) اور {{ freelancer_name }} (فری لانسر) کے درمیان طے پایا۔",
+  "clauses": [
+    {
+      "heading_en": "Deliverables & Timeline",
+      "heading_ur": "تفویض کردہ کام اور مدت",
+      "body_en": "The Freelancer shall deliver {{ deliverables }} on or before {{ due_date }} as an independent contractor.",
+      "body_ur": "فری لانسر بطور آزاد کنٹریکٹر {{ deliverables }} مورخہ {{ due_date }} تک مکمل کر کے حوالے کرے گا۔"
+    },
+    {
+      "heading_en": "Fee & Intellectual Property",
+      "heading_ur": "معاوضہ اور دانشورانہ ملکیت",
+      "body_en": "Upon full payment of {{ total_fee_pkr }}, all intellectual property rights in the deliverables shall vest in the Client.",
+      "body_ur": "{{ total_fee_pkr }} کی مکمل ادائیگی کے بعد تیار کردہ کام کے تمام حقوق کلائنٹ کو منتقل ہو جائیں گے۔"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "notice-of-termination",
+  "category": "notices",
+  "title_en": "Notice of Termination",
+  "title_ur": "معاہدہ / ملازمت ختم کرنے کا نوٹس",
+  "description_en": "Formal notice terminating a lease, service contract, or employment relationship.",
+  "description_ur": "ملازمت، کرایہ داری یا خدمات کے معاہدے کو ختم کرنے کا باضابطہ نوٹس۔",
+  "stamp_duty_reminder_en": "No stamp duty required. Deliver in accordance with the notice clause of the underlying agreement.",
+  "stamp_duty_reminder_ur": "اسٹامپ ڈیوٹی درکار نہیں۔ اصل معاہدے کی نوٹس شق کے مطابق تحریری طور پر ارسال کریں۔",
+  "steps": [
+    {"id": "parties", "title_en": "Parties", "title_ur": "فریقین"},
+    {"id": "termination", "title_en": "Termination Details", "title_ur": "خاتمے کی تفصیلات"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Islamabad"},
+    {"key": "notice_date", "step": "parties", "type": "date", "required": true, "label_en": "Notice Date", "label_ur": "نوٹس کی تاریخ"},
+    {"key": "sender_name", "step": "parties", "type": "text", "required": true, "label_en": "Terminating Party", "label_ur": "نوٹس دینے والا فریق"},
+    {"key": "recipient_name", "step": "parties", "type": "text", "required": true, "label_en": "Recipient Party", "label_ur": "وصول کنندہ فریق"},
+    {"key": "agreement_ref", "step": "termination", "type": "text", "required": true, "label_en": "Underlying Agreement Title & Date", "label_ur": "اصل معاہدے کی تفصیل"},
+    {"key": "effective_end_date", "step": "termination", "type": "date", "required": true, "label_en": "Effective Termination Date", "label_ur": "خاتمے کی مؤثر تاریخ"}
+  ],
+  "preamble_en": "NOTICE OF TERMINATION — {{ city }}, {{ notice_date }}. From: {{ sender_name }} To: {{ recipient_name }}.",
+  "preamble_ur": "معاہدہ ختم کرنے کا نوٹس — {{ city }}، مورخہ {{ notice_date }}۔ از طرف: {{ sender_name }} بنام: {{ recipient_name }}۔",
+  "clauses": [
+    {
+      "heading_en": "Termination & Handover",
+      "heading_ur": "معاہدے کا خاتمہ اور حوالگی",
+      "body_en": "Pursuant to {{ agreement_ref }}, please take notice that the agreement stands terminated effective {{ effective_end_date }}. All outstanding dues and property/records shall be settled by that date.",
+      "body_ur": "{{ agreement_ref }} کے تحت آپ کو مطلع کیا جاتا ہے کہ مذکورہ معاہدہ مورخہ {{ effective_end_date }} سے ختم سمجھا جائے گا۔ تمام بقایا جات اور ریکارڈ اس تاریخ تک مکمل کیے جائیں۔"
+    }
+  ]
+}

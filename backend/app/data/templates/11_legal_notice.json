@@ -1,0 +1,32 @@
+{
+  "slug": "legal-notice",
+  "category": "notices",
+  "title_en": "Legal Notice (General / Breach)",
+  "title_ur": "قانونی نوٹس",
+  "description_en": "Formal legal notice prior to civil proceedings under Pakistani law.",
+  "description_ur": "دیوانی یا معاہداتی خلاف ورزی پر باضابطہ قانونی نوٹس۔",
+  "stamp_duty_reminder_en": "No stamp duty is required on a legal notice. Send via Registered Post A/D or TCS with tracking receipt preserved for court evidence.",
+  "stamp_duty_reminder_ur": "قانونی نوٹس پر اسٹامپ ڈیوٹی لازم نہیں۔ ثبوت کے لیے رجسٹرڈ ڈاک (A/D) یا کوریئر کی رسید محفوظ رکھیں۔",
+  "steps": [
+    {"id": "parties", "title_en": "Sender & Recipient", "title_ur": "مرسل اور مرسل الیہ"},
+    {"id": "grievance", "title_en": "Grievance & Remedy", "title_ur": "شکایت اور مطالبہ"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Karachi"},
+    {"key": "notice_date", "step": "parties", "type": "date", "required": true, "label_en": "Notice Date", "label_ur": "نوٹس کی تاریخ"},
+    {"key": "sender_name", "step": "parties", "type": "text", "required": true, "label_en": "Sender Name", "label_ur": "بھیجنے والے کا نام"},
+    {"key": "recipient_name", "step": "parties", "type": "text", "required": true, "label_en": "Recipient Name", "label_ur": "وصول کنندہ کا نام"},
+    {"key": "subject_matter", "step": "grievance", "type": "textarea", "required": true, "label_en": "Facts & Breach Details", "label_ur": "حقائق اور خلاف ورزی کی تفصیل"},
+    {"key": "compliance_days", "step": "grievance", "type": "number", "required": true, "label_en": "Days to Comply", "label_ur": "عملدرآمد کی مہلت (دن)", "default": 15, "validation": {"min": 3, "max": 90}}
+  ],
+  "preamble_en": "LEGAL NOTICE — Dated {{ notice_date }}, {{ city }}. From: {{ sender_name }} To: {{ recipient_name }}.",
+  "preamble_ur": "قانونی نوٹس — مورخہ {{ notice_date }}، بمقام {{ city }}۔ از طرف: {{ sender_name }} بنام: {{ recipient_name }}۔",
+  "clauses": [
+    {
+      "heading_en": "Statement of Facts & Demand",
+      "heading_ur": "بیانِ حقائق اور مطالبہ",
+      "body_en": "Take notice that: {{ subject_matter }}. You are hereby called upon to rectify the breach within {{ compliance_days }} days of receipt hereof, failing which legal proceedings shall be initiated at your risk and cost.",
+      "body_ur": "بذریعہ نوٹس ہذا آپ کو مطلع کیا جاتا ہے کہ: {{ subject_matter }}۔ آپ نوٹس کی وصولی کے {{ compliance_days }} دن کے اندر ازالہ کریں بصورت دیگر قانونی چارہ جوئی کی جائے گی۔"
+    }
+  ]
+}

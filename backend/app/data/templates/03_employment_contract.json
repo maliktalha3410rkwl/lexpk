@@ -1,0 +1,48 @@
+{
+  "slug": "employment-contract",
+  "category": "employment",
+  "title_en": "Employment Contract",
+  "title_ur": "ملازمت کا معاہدہ",
+  "description_en": "Standard Pakistani employment agreement with probation, salary in PKR, confidentiality, and termination notice.",
+  "description_ur": "پاکستانی لیبر قوانین کے مطابق تنخواہ، آزمائشی مدت اور برطرفی کے نوٹس پر مشتمل ملازمت نامہ۔",
+  "stamp_duty_reminder_en": "Stamp duty on employment agreements varies by province (typically nominal e-stamp in Punjab/Sindh). Keep signed copies in HR records.",
+  "stamp_duty_reminder_ur": "ملازمت کے معاہدے پر صوبائی قوانین کے مطابق معمولی ای اسٹامپ ڈیوٹی لاگو ہو سکتی ہے۔ دستخط شدہ نقل محفوظ رکھیں۔",
+  "steps": [
+    {"id": "parties", "title_en": "Employer & Employee", "title_ur": "آجر اور ملازم"},
+    {"id": "compensation", "title_en": "Role & Salary", "title_ur": "عہدہ اور تنخواہ"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Islamabad"},
+    {"key": "start_date", "step": "parties", "type": "date", "required": true, "label_en": "Start Date", "label_ur": "آغاز کی تاریخ"},
+    {"key": "employer_name", "step": "parties", "type": "text", "required": true, "label_en": "Company / Employer Name", "label_ur": "کمپنی / آجر کا نام"},
+    {"key": "employee_name", "step": "parties", "type": "text", "required": true, "label_en": "Employee Full Name", "label_ur": "ملازم کا مکمل نام"},
+    {"key": "employee_cnic", "step": "parties", "type": "cnic", "required": true, "label_en": "Employee CNIC", "label_ur": "ملازم کا شناختی کارڈ"},
+    {"key": "designation", "step": "compensation", "type": "text", "required": true, "label_en": "Job Title / Designation", "label_ur": "عہدہ"},
+    {"key": "monthly_salary_pkr", "step": "compensation", "type": "currency_pkr", "required": true, "label_en": "Gross Monthly Salary (PKR)", "label_ur": "ماہانہ تنخواہ (روپے)", "validation": {"min": 1000}},
+    {"key": "probation_months", "step": "compensation", "type": "number", "required": false, "label_en": "Probation Period (Months)", "label_ur": "آزمائشی مدت (ماہ)", "default": 3, "validation": {"min": 0, "max": 12}},
+    {"key": "notice_days", "step": "compensation", "type": "number", "required": true, "label_en": "Resignation / Termination Notice (Days)", "label_ur": "نوٹس کی مدت (دن)", "default": 30, "validation": {"min": 7, "max": 180}}
+  ],
+  "preamble_en": "This Employment Contract is entered into at {{ city }} effective {{ start_date }} between {{ employer_name }} ('Employer') and {{ employee_name }} (CNIC: {{ employee_cnic }}, 'Employee').",
+  "preamble_ur": "یہ ملازمت کا معاہدہ بمقام {{ city }} مورخہ {{ start_date }} کو {{ employer_name }} (آجر) اور {{ employee_name }} (شناختی کارڈ: {{ employee_cnic }}، ملازم) کے درمیان طے پایا۔",
+  "clauses": [
+    {
+      "heading_en": "Appointment & Compensation",
+      "heading_ur": "تقرری اور معاوضہ",
+      "body_en": "The Employee is appointed as {{ designation }} at a gross monthly salary of {{ monthly_salary_pkr }}, subject to statutory income tax deductions under Pakistani law.",
+      "body_ur": "ملازم کو بطور {{ designation }} تعینات کیا جاتا ہے اور ماہانہ تنخواہ {{ monthly_salary_pkr }} مقرر کی جاتی ہے جو پاکستانی ٹیکس قوانین کے تابع ہوگی۔"
+    },
+    {
+      "heading_en": "Probation Period",
+      "heading_ur": "آزمائشی مدت",
+      "condition": {"field": "probation_months", "op": ">", "value": 0},
+      "body_en": "The Employee shall serve a probation period of {{ probation_months }} month(s) from the start date.",
+      "body_ur": "ملازم آغاز کی تاریخ سے {{ probation_months }} ماہ کی آزمائشی مدت مکمل کرے گا۔"
+    },
+    {
+      "heading_en": "Confidentiality & Termination",
+      "heading_ur": "رازداری اور برطرفی",
+      "body_en": "The Employee shall maintain strict confidentiality of Employer trade secrets. Post-probation termination requires {{ notice_days }} days written notice or salary in lieu thereof.",
+      "body_ur": "ملازم کمپنی کے تجارتی رازوں کی مکمل حفاظت کرے گا۔ معاہدہ ختم کرنے کے لیے {{ notice_days }} دن کا تحریری نوٹس لازم ہوگا۔"
+    }
+  ]
+}

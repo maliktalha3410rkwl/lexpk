@@ -1,0 +1,38 @@
+{
+  "slug": "service-agreement",
+  "category": "commercial",
+  "title_en": "Service Agreement",
+  "title_ur": "خدمات کا معاہدہ",
+  "description_en": "B2B or consulting services agreement under the Contract Act 1872.",
+  "description_ur": "معاہدہ ایکٹ 1872 کے تحت کاروباری یا مشاورتی خدمات کا معاہدہ۔",
+  "stamp_duty_reminder_en": "Execute on provincial stamp paper as an agreement under Article 5 of Schedule I to the Stamp Act 1899.",
+  "stamp_duty_reminder_ur": "اسٹامپ ایکٹ 1899 کے شیڈول اول کے آرٹیکل 5 کے تحت مناسب اسٹامپ پیپر پر تحریر کریں۔",
+  "steps": [
+    {"id": "parties", "title_en": "Client & Provider", "title_ur": "کلائنٹ اور سروس فراہم کنندہ"},
+    {"id": "scope", "title_en": "Scope & Fees", "title_ur": "خدمات اور فیس"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Lahore"},
+    {"key": "effective_date", "step": "parties", "type": "date", "required": true, "label_en": "Effective Date", "label_ur": "نفاذ کی تاریخ"},
+    {"key": "client_name", "step": "parties", "type": "text", "required": true, "label_en": "Client Name", "label_ur": "کلائنٹ کا نام"},
+    {"key": "provider_name", "step": "parties", "type": "text", "required": true, "label_en": "Service Provider Name", "label_ur": "سروس فراہم کنندہ کا نام"},
+    {"key": "services_scope", "step": "scope", "type": "textarea", "required": true, "label_en": "Scope of Services", "label_ur": "خدمات کی تفصیل"},
+    {"key": "fee_pkr", "step": "scope", "type": "currency_pkr", "required": true, "label_en": "Total Service Fee (PKR)", "label_ur": "کل فیس (روپے)", "validation": {"min": 500}}
+  ],
+  "preamble_en": "This Service Agreement is made at {{ city }} on {{ effective_date }} between {{ client_name }} ('Client') and {{ provider_name }} ('Service Provider').",
+  "preamble_ur": "یہ خدمات کا معاہدہ بمقام {{ city }} مورخہ {{ effective_date }} کو {{ client_name }} (کلائنٹ) اور {{ provider_name }} (فراہم کنندہ) کے درمیان طے پایا۔",
+  "clauses": [
+    {
+      "heading_en": "Scope of Services",
+      "heading_ur": "خدمات کا دائرہ کار",
+      "body_en": "The Service Provider agrees to perform the following services professionally: {{ services_scope }}.",
+      "body_ur": "فراہم کنندہ درج ذیل خدمات پیشہ ورانہ انداز میں انجام دینے کا پابند ہے: {{ services_scope }}۔"
+    },
+    {
+      "heading_en": "Consideration & Payment",
+      "heading_ur": "معاوضہ اور ادائیگی",
+      "body_en": "In consideration of the services, the Client shall pay {{ fee_pkr }} within 15 days of valid invoice.",
+      "body_ur": "خدمات کے عوض کلائنٹ انوائس موصول ہونے کے 15 دن کے اندر {{ fee_pkr }} ادا کرے گا۔"
+    }
+  ]
+}

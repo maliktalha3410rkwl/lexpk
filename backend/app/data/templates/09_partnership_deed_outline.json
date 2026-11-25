@@ -1,0 +1,33 @@
+{
+  "slug": "partnership-deed-outline",
+  "category": "corporate",
+  "title_en": "Partnership Deed Outline",
+  "title_ur": "شراکت نامہ (پارٹنرشپ ڈیڈ)",
+  "description_en": "Partnership deed under the Partnership Act 1932 for registering a firm with the Registrar of Firms.",
+  "description_ur": "پارٹنرشپ ایکٹ 1932 کے تحت فرم کی رجسٹریشن کے لیے شراکت نامہ۔",
+  "stamp_duty_reminder_en": "Stamp duty under Article 46 of Stamp Act 1899 applies; register Form-A with the Registrar of Firms under Section 58 of Partnership Act 1932.",
+  "stamp_duty_reminder_ur": "اسٹامپ ایکٹ 1899 کے آرٹیکل 46 کے تحت اسٹامپ ڈیوٹی ادا کریں اور پارٹنرشپ ایکٹ 1932 کے تحت رجسٹرار آف فرمز کے پاس رجسٹر کروائیں۔",
+  "steps": [
+    {"id": "firm", "title_en": "Firm & Partners", "title_ur": "فرم اور شرکاء"},
+    {"id": "capital", "title_en": "Capital & Profit Ratio", "title_ur": "سرمایہ اور منافع"}
+  ],
+  "fields": [
+    {"key": "city", "step": "firm", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Faisalabad"},
+    {"key": "deed_date", "step": "firm", "type": "date", "required": true, "label_en": "Deed Date", "label_ur": "تاریخ"},
+    {"key": "firm_name", "step": "firm", "type": "text", "required": true, "label_en": "Partnership Firm Name", "label_ur": "فرم کا نام"},
+    {"key": "partner_one", "step": "firm", "type": "text", "required": true, "label_en": "Partner 1 Name", "label_ur": "شریک اول کا نام"},
+    {"key": "partner_two", "step": "firm", "type": "text", "required": true, "label_en": "Partner 2 Name", "label_ur": "شریک دوم کا نام"},
+    {"key": "total_capital_pkr", "step": "capital", "type": "currency_pkr", "required": true, "label_en": "Total Capital (PKR)", "label_ur": "کل سرمایہ (روپے)", "validation": {"min": 1000}},
+    {"key": "profit_split", "step": "capital", "type": "text", "required": true, "label_en": "Profit/Loss Ratio", "label_ur": "منافع و نقصان کا تناسب", "default": "50% : 50%"}
+  ],
+  "preamble_en": "This Partnership Deed is executed at {{ city }} on {{ deed_date }} between {{ partner_one }} and {{ partner_two }} to carry on business under the name {{ firm_name }}.",
+  "preamble_ur": "یہ شراکت نامہ بمقام {{ city }} مورخہ {{ deed_date }} کو {{ partner_one }} اور {{ partner_two }} کے درمیان بنام {{ firm_name }} کاروبار کرنے کے لیے تحریر کیا گیا۔",
+  "clauses": [
+    {
+      "heading_en": "Capital & Profit Sharing",
+      "heading_ur": "سرمایہ اور منافع کی تقسیم",
+      "body_en": "The initial capital of the firm is {{ total_capital_pkr }}. Net profits and losses shall be shared in the ratio {{ profit_split }} under the Partnership Act 1932.",
+      "body_ur": "فرم کا ابتدائی سرمایہ {{ total_capital_pkr }} ہے اور خالص منافع و نقصان {{ profit_split }} کے تناسب سے تقسیم ہوگا۔"
+    }
+  ]
+}

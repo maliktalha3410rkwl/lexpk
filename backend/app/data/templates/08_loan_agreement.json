@@ -1,0 +1,32 @@
+{
+  "slug": "loan-agreement",
+  "category": "finance",
+  "title_en": "Personal / Business Loan Agreement",
+  "title_ur": "قرض کا معاہدہ",
+  "description_en": "Friendly or commercial loan agreement (Qarz-e-Hasna / repayment schedule) under Contract Act 1872.",
+  "description_ur": "قرض کی رقم اور واپسی کے شیڈول کا تحریری معاہدہ۔",
+  "stamp_duty_reminder_en": "Execute on provincial e-stamp paper (Article 5 / Bond Article 15 of Stamp Act 1899 depending on security).",
+  "stamp_duty_reminder_ur": "اسٹامپ ایکٹ 1899 کے تحت مجوزہ صوبائی ای اسٹامپ پیپر پر تحریر اور دو گواہان کے دستخط کروائیں۔",
+  "steps": [
+    {"id": "parties", "title_en": "Lender & Borrower", "title_ur": "قرض خواہ اور مقروض"},
+    {"id": "terms", "title_en": "Amount & Repayment", "title_ur": "رقم اور واپسی"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Lahore"},
+    {"key": "loan_date", "step": "parties", "type": "date", "required": true, "label_en": "Loan Date", "label_ur": "قرض کی تاریخ"},
+    {"key": "lender_name", "step": "parties", "type": "text", "required": true, "label_en": "Lender Name", "label_ur": "قرض دینے والے کا نام"},
+    {"key": "borrower_name", "step": "parties", "type": "text", "required": true, "label_en": "Borrower Name", "label_ur": "قرض لینے والے کا نام"},
+    {"key": "principal_pkr", "step": "terms", "type": "currency_pkr", "required": true, "label_en": "Principal Amount (PKR)", "label_ur": "قرض کی رقم (روپے)", "validation": {"min": 1000}},
+    {"key": "repayment_date", "step": "terms", "type": "date", "required": true, "label_en": "Final Repayment Date", "label_ur": "واپسی کی آخری تاریخ"}
+  ],
+  "preamble_en": "This Loan Agreement is made at {{ city }} on {{ loan_date }} between {{ lender_name }} ('Lender') and {{ borrower_name }} ('Borrower').",
+  "preamble_ur": "یہ قرض کا معاہدہ بمقام {{ city }} مورخہ {{ loan_date }} کو {{ lender_name }} (قرض خواہ) اور {{ borrower_name }} (مقروض) کے درمیان طے پایا۔",
+  "clauses": [
+    {
+      "heading_en": "Loan Disbursement & Repayment",
+      "heading_ur": "رقم کی ادائیگی اور واپسی",
+      "body_en": "The Lender has advanced {{ principal_pkr }} to the Borrower, which the Borrower unconditionally promises to repay in full on or before {{ repayment_date }}.",
+      "body_ur": "قرض خواہ نے مقروض کو {{ principal_pkr }} بطور قرض ادا کیے ہیں جنہیں مقروض {{ repayment_date }} تک مکمل واپس کرنے کا پابند ہے۔"
+    }
+  ]
+}

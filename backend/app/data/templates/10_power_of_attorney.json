@@ -1,0 +1,33 @@
+{
+  "slug": "power-of-attorney",
+  "category": "property",
+  "title_en": "Special Power of Attorney",
+  "title_ur": "مختار نامہ خاص",
+  "description_en": "Authorizes an attorney-in-fact to represent the principal for a specific property or legal matter.",
+  "description_ur": "کسی مخصوص جائیداد یا قانونی معاملے کی پیروی کے لیے مختار نامہ خاص۔",
+  "stamp_duty_reminder_en": "Execute on provincial e-stamp paper under Article 48 of Stamp Act 1899. Attest before Notary Public or Sub-Registrar (compulsory if authorizing sale of immovable property).",
+  "stamp_duty_reminder_ur": "اسٹامپ ایکٹ 1899 کے آرٹیکل 48 کے تحت ای اسٹامپ پیپر پر تحریر کریں۔ غیر منقولہ جائیداد کی فروخت کی صورت میں سب رجسٹرار سے تصدیق لازم ہے۔",
+  "steps": [
+    {"id": "parties", "title_en": "Principal & Attorney", "title_ur": "موکل اور مختار"},
+    {"id": "authority", "title_en": "Authorized Acts", "title_ur": "تفویض کردہ اختیارات"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Lahore"},
+    {"key": "execution_date", "step": "parties", "type": "date", "required": true, "label_en": "Date", "label_ur": "تاریخ"},
+    {"key": "principal_name", "step": "parties", "type": "text", "required": true, "label_en": "Principal Name", "label_ur": "موکل کا نام"},
+    {"key": "principal_cnic", "step": "parties", "type": "cnic", "required": true, "label_en": "Principal CNIC", "label_ur": "موکل کا شناختی کارڈ"},
+    {"key": "attorney_name", "step": "parties", "type": "text", "required": true, "label_en": "Attorney Name", "label_ur": "مختار کا نام"},
+    {"key": "attorney_cnic", "step": "parties", "type": "cnic", "required": true, "label_en": "Attorney CNIC", "label_ur": "مختار کا شناختی کارڈ"},
+    {"key": "specific_powers", "step": "authority", "type": "textarea", "required": true, "label_en": "Specific Powers Granted", "label_ur": "مختار کو دیے گئے اختیارات"}
+  ],
+  "preamble_en": "KNOW ALL MEN BY THESE PRESENTS that I, {{ principal_name }} (CNIC: {{ principal_cnic }}), residing in {{ city }}, do hereby appoint {{ attorney_name }} (CNIC: {{ attorney_cnic }}) as my lawful Special Attorney on {{ execution_date }}.",
+  "preamble_ur": "منکہ {{ principal_name }} (شناختی کارڈ: {{ principal_cnic }}) ساکن {{ city }} مورخہ {{ execution_date }} کو {{ attorney_name }} (شناختی کارڈ: {{ attorney_cnic }}) کو اپنا مختار خاص مقرر کرتا ہوں۔",
+  "clauses": [
+    {
+      "heading_en": "Scope of Authority",
+      "heading_ur": "اختیارات کا دائرہ کار",
+      "body_en": "My said Attorney is authorized solely to perform the following acts on my behalf: {{ specific_powers }}. All lawful acts done thereunder shall be binding upon me.",
+      "body_ur": "مختارِ مذکور کو میری جانب سے صرف درج ذیل امور انجام دینے کا اختیار ہوگا: {{ specific_powers }}۔"
+    }
+  ]
+}

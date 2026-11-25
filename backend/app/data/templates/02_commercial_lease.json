@@ -1,0 +1,40 @@
+{
+  "slug": "commercial-lease",
+  "category": "property",
+  "title_en": "Commercial Lease Agreement",
+  "title_ur": "تجارتی لیز معاہدہ",
+  "description_en": "Commercial shop, office, or warehouse lease under Transfer of Property Act 1882 & Registration Act 1908.",
+  "description_ur": "دکان، دفتر یا گودام کے لیے تجارتی کرایہ داری اور لیز کا معاہدہ۔",
+  "stamp_duty_reminder_en": "Under Section 17 of the Registration Act 1908, leases exceeding 1 year require compulsory registration with the Sub-Registrar and appropriate stamp duty under the Stamp Act 1899.",
+  "stamp_duty_reminder_ur": "رجسٹریشن ایکٹ 1908 کی دفعہ 17 کے تحت ایک سال سے زائد کی لیز کی سب رجسٹرار کے پاس رجسٹریشن اور اسٹامپ ڈیوٹی لازم ہے۔",
+  "steps": [
+    {"id": "parties", "title_en": "Lessor & Lessee", "title_ur": "مالک اور لیز دار"},
+    {"id": "lease", "title_en": "Commercial Terms", "title_ur": "تجارتی شرائط"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Karachi"},
+    {"key": "lease_date", "step": "parties", "type": "date", "required": true, "label_en": "Execution Date", "label_ur": "تاریخِ تکمیل"},
+    {"key": "lessor_name", "step": "parties", "type": "text", "required": true, "label_en": "Lessor Name", "label_ur": "مالک کا نام"},
+    {"key": "lessee_name", "step": "parties", "type": "text", "required": true, "label_en": "Lessee / Business Name", "label_ur": "لیز دار / کاروبار کا نام"},
+    {"key": "premises_address", "step": "lease", "type": "textarea", "required": true, "label_en": "Commercial Premises Address", "label_ur": "تجارتی جائیداد کا پتہ"},
+    {"key": "monthly_rent_pkr", "step": "lease", "type": "currency_pkr", "required": true, "label_en": "Monthly Lease Rent (PKR)", "label_ur": "ماہانہ کرایہ (روپے)", "validation": {"min": 1000}},
+    {"key": "annual_increment_pct", "step": "lease", "type": "number", "required": true, "label_en": "Annual Increment (%)", "label_ur": "سالانہ اضافہ (%)", "default": 10, "validation": {"min": 0, "max": 50}},
+    {"key": "lease_years", "step": "lease", "type": "number", "required": true, "label_en": "Lease Term (Years)", "label_ur": "لیز کی مدت (سال)", "default": 3, "validation": {"min": 1, "max": 30}}
+  ],
+  "preamble_en": "This Commercial Lease Agreement is made at {{ city }} on {{ lease_date }} between {{ lessor_name }} ('Lessor') and {{ lessee_name }} ('Lessee').",
+  "preamble_ur": "یہ تجارتی لیز معاہدہ بمقام {{ city }} مورخہ {{ lease_date }} کو {{ lessor_name }} (مالک) اور {{ lessee_name }} (لیز دار) کے درمیان طے پایا۔",
+  "clauses": [
+    {
+      "heading_en": "Demised Premises & Term",
+      "heading_ur": "جائیداد اور مدت",
+      "body_en": "The Lessor leases the commercial premises at {{ premises_address }} to the Lessee for {{ lease_years }} year(s) for lawful commercial operations.",
+      "body_ur": "مالک تجارتی جائیداد واقع {{ premises_address }} کو {{ lease_years }} سال کی مدت کے لیے قانونی کاروباری مقاصد کے واسطے لیز پر دیتا ہے۔"
+    },
+    {
+      "heading_en": "Rent & Escalation",
+      "heading_ur": "کرایہ اور سالانہ اضافہ",
+      "body_en": "The initial monthly rent is {{ monthly_rent_pkr }}, subject to an annual escalation of {{ annual_increment_pct }}% upon completion of each year.",
+      "body_ur": "ابتدائی ماہانہ کرایہ {{ monthly_rent_pkr }} ہوگا جس میں ہر سال مکمل ہونے پر {{ annual_increment_pct }} فیصد سالانہ اضافہ ہوگا۔"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "non-disclosure-agreement",
+  "category": "commercial",
+  "title_en": "Non-Disclosure Agreement (NDA)",
+  "title_ur": "عدم افشاء کا معاہدہ (NDA)",
+  "description_en": "Confidentiality agreement protecting business, technical, and client information.",
+  "description_ur": "کاروباری اور تکنیکی معلومات کے تحفظ کے لیے عدم افشاء کا معاہدہ۔",
+  "stamp_duty_reminder_en": "Execute on provincial e-stamp paper under Article 5 of the Stamp Act 1899.",
+  "stamp_duty_reminder_ur": "اسٹامپ ایکٹ 1899 کے تحت مناسب صوبائی ای اسٹامپ پیپر پر تحریر کریں۔",
+  "steps": [
+    {"id": "parties", "title_en": "Disclosing & Receiving Parties", "title_ur": "فریقین کی تفصیلات"},
+    {"id": "terms", "title_en": "Confidentiality Terms", "title_ur": "رازداری کی شرائط"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Karachi"},
+    {"key": "effective_date", "step": "parties", "type": "date", "required": true, "label_en": "Effective Date", "label_ur": "نفاذ کی تاریخ"},
+    {"key": "disclosing_party", "step": "parties", "type": "text", "required": true, "label_en": "Disclosing Party", "label_ur": "معلومات دینے والا فریق"},
+    {"key": "receiving_party", "step": "parties", "type": "text", "required": true, "label_en": "Receiving Party", "label_ur": "معلومات حاصل کرنے والا فریق"},
+    {"key": "purpose", "step": "terms", "type": "text", "required": true, "label_en": "Permitted Purpose", "label_ur": "اجازت یافتہ مقصد"},
+    {"key": "survival_years", "step": "terms", "type": "number", "required": true, "label_en": "Confidentiality Period (Years)", "label_ur": "رازداری کی مدت (سال)", "default": 3, "validation": {"min": 1, "max": 10}}
+  ],
+  "preamble_en": "This Non-Disclosure Agreement is executed at {{ city }} on {{ effective_date }} between {{ disclosing_party }} ('Disclosing Party') and {{ receiving_party }} ('Receiving Party').",
+  "preamble_ur": "یہ عدم افشاء کا معاہدہ بمقام {{ city }} مورخہ {{ effective_date }} کو {{ disclosing_party }} (فریق اول) اور {{ receiving_party }} (فریق دوم) کے درمیان طے پایا۔",
+  "clauses": [
+    {
+      "heading_en": "Confidentiality Obligation",
+      "heading_ur": "رازداری کی ذمہ داری",
+      "body_en": "The Receiving Party shall use Confidential Information strictly for {{ purpose }} and shall not disclose it to any third party for {{ survival_years }} year(s).",
+      "body_ur": "فریق دوم خفیہ معلومات کو صرف {{ purpose }} کے لیے استعمال کرے گا اور {{ survival_years }} سال تک کسی تیسرے فریق کو ظاہر نہیں کرے گا۔"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "slug": "demand-notice-payment",
+  "category": "notices",
+  "title_en": "Demand Notice for Payment",
+  "title_ur": "ادائیگی کا مطالبہ نوٹس",
+  "description_en": "Formal demand notice for unpaid invoices, dues, or dishonoured cheques.",
+  "description_ur": "واجب الادا رقم یا بقایاجات کی وصولی کے لیے رسمی مطالبہ نوٹس۔",
+  "stamp_duty_reminder_en": "No stamp duty required. Dispatch via Registered Post A/D or courier and retain proof of delivery.",
+  "stamp_duty_reminder_ur": "اسٹامپ ڈیوٹی درکار نہیں۔ رجسٹرڈ ڈاک یا کوریئر کے ذریعے ارسال کریں اور رسید محفوظ رکھیں۔",
+  "steps": [
+    {"id": "parties", "title_en": "Creditor & Debtor", "title_ur": "فریقین"},
+    {"id": "dues", "title_en": "Amount & Deadline", "title_ur": "واجب الادا رقم اور مہلت"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Lahore"},
+    {"key": "notice_date", "step": "parties", "type": "date", "required": true, "label_en": "Date", "label_ur": "تاریخ"},
+    {"key": "creditor_name", "step": "parties", "type": "text", "required": true, "label_en": "Creditor Name", "label_ur": "مطالبہ کنندہ کا نام"},
+    {"key": "debtor_name", "step": "parties", "type": "text", "required": true, "label_en": "Debtor Name", "label_ur": "مقروض کا نام"},
+    {"key": "amount_due_pkr", "step": "dues", "type": "currency_pkr", "required": true, "label_en": "Outstanding Amount (PKR)", "label_ur": "واجب الادا رقم (روپے)", "validation": {"min": 100}},
+    {"key": "invoice_ref", "step": "dues", "type": "text", "required": true, "label_en": "Invoice / Agreement Reference", "label_ur": "انوائس / معاہدے کا حوالہ"},
+    {"key": "deadline_days", "step": "dues", "type": "number", "required": true, "label_en": "Payment Deadline (Days)", "label_ur": "ادائیگی کی مہلت (دن)", "default": 14, "validation": {"min": 3, "max": 60}}
+  ],
+  "preamble_en": "DEMAND NOTICE FOR PAYMENT — {{ city }}, {{ notice_date }}. From: {{ creditor_name }} To: {{ debtor_name }}.",
+  "preamble_ur": "ادائیگی کا مطالبہ نوٹس — {{ city }}، مورخہ {{ notice_date }}۔ از طرف: {{ creditor_name }} بنام: {{ debtor_name }}۔",
+  "clauses": [
+    {
+      "heading_en": "Outstanding Sum & Final Demand",
+      "heading_ur": "واجب الادا رقم اور حتمی مطالبہ",
+      "body_en": "An amount of {{ amount_due_pkr }} remains overdue against {{ invoice_ref }}. You are called upon to clear the full sum within {{ deadline_days }} days of this notice, failing which recovery proceedings under Order XXXVII CPC / civil law will follow.",
+      "body_ur": "حوالہ {{ invoice_ref }} کے تحت آپ کے ذمے {{ amount_due_pkr }} واجب الادا ہیں۔ آپ کو ہدایت کی جاتی ہے کہ {{ deadline_days }} دن کے اندر مکمل ادائیگی کریں بصورت دیگر قانونی کارروائی کی جائے گی۔"
+    }
+  ]
+}

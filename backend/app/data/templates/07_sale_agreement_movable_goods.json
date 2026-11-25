@@ -1,0 +1,32 @@
+{
+  "slug": "sale-agreement-movable-goods",
+  "category": "commercial",
+  "title_en": "Sale Agreement for Movable Goods",
+  "title_ur": "منقولہ اشیاء کی خرید و فروخت کا معاہدہ",
+  "description_en": "Agreement for sale of vehicles, machinery, inventory, or equipment under the Sale of Goods Act 1930.",
+  "description_ur": "گاڑی، مشینری یا تجارتی سامان کی خرید و فروخت کا معاہدہ۔",
+  "stamp_duty_reminder_en": "Execute on provincial e-stamp paper. For vehicles, also complete excise & taxation transfer.",
+  "stamp_duty_reminder_ur": "صوبائی ای اسٹامپ پیپر پر تحریر کریں۔ گاڑی کی صورت میں ایکسائز اینڈ ٹیکسیشن سے ٹرانسفر مکمل کروائیں۔",
+  "steps": [
+    {"id": "parties", "title_en": "Seller & Buyer", "title_ur": "بائع اور مشتری"},
+    {"id": "goods", "title_en": "Goods & Price", "title_ur": "اشیاء اور قیمت"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Rawalpindi"},
+    {"key": "sale_date", "step": "parties", "type": "date", "required": true, "label_en": "Sale Date", "label_ur": "تاریخِ فروخت"},
+    {"key": "seller_name", "step": "parties", "type": "text", "required": true, "label_en": "Seller Name", "label_ur": "فروخت کنندہ کا نام"},
+    {"key": "buyer_name", "step": "parties", "type": "text", "required": true, "label_en": "Buyer Name", "label_ur": "خریدار کا نام"},
+    {"key": "goods_description", "step": "goods", "type": "textarea", "required": true, "label_en": "Description of Goods", "label_ur": "اشیاء کی تفصیل"},
+    {"key": "sale_price_pkr", "step": "goods", "type": "currency_pkr", "required": true, "label_en": "Sale Price (PKR)", "label_ur": "قیمتِ فروخت (روپے)", "validation": {"min": 100}}
+  ],
+  "preamble_en": "This Sale Agreement is made at {{ city }} on {{ sale_date }} between {{ seller_name }} ('Seller') and {{ buyer_name }} ('Buyer').",
+  "preamble_ur": "یہ معاہدہ بیع بمقام {{ city }} مورخہ {{ sale_date }} کو {{ seller_name }} (بائع) اور {{ buyer_name }} (مشتری) کے درمیان طے پایا۔",
+  "clauses": [
+    {
+      "heading_en": "Sale & Title",
+      "heading_ur": "فروخت اور ملکیت",
+      "body_en": "The Seller sells and transfers clear title of {{ goods_description }} to the Buyer for a total consideration of {{ sale_price_pkr }}, free from all encumbrances.",
+      "body_ur": "بائع {{ goods_description }} کی مکمل ملکیت بغیر کسی بار کے {{ sale_price_pkr }} کے عوض مشتری کو منتقل کرتا ہے۔"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "residential-rental-agreement",
+  "category": "property",
+  "title_en": "Residential Rental Agreement",
+  "title_ur": "رہائشی کرایہ نامہ",
+  "description_en": "Bilingual residential tenancy agreement aligned with Punjab Rented Premises Act 2009 & Sindh Rented Premises Ordinance 1979.",
+  "description_ur": "پنجاب اور سندھ کے کرایہ داری قوانین کے مطابق مکمل رہائشی کرایہ نامہ۔",
+  "stamp_duty_reminder_en": "Execute on provincial e-stamp paper under the Stamp Act 1899 and register particulars with the Rent Registrar within 30 days.",
+  "stamp_duty_reminder_ur": "اسٹامپ ایکٹ 1899 کے تحت صوبائی ای اسٹامپ پیپر پر تحریر کریں اور 30 دن کے اندر رینٹ رجسٹرار کے پاس رجسٹر کروائیں۔",
+  "steps": [
+    {"id": "parties", "title_en": "Landlord & Tenant", "title_ur": "مالک مکان اور کرایہ دار"},
+    {"id": "property", "title_en": "Premises & Rent", "title_ur": "جائیداد اور کرایہ"},
+    {"id": "terms", "title_en": "Duration & Notice", "title_ur": "مدت اور نوٹس"}
+  ],
+  "fields": [
+    {"key": "city", "step": "parties", "type": "text", "required": true, "label_en": "City", "label_ur": "شہر", "default": "Lahore"},
+    {"key": "agreement_date", "step": "parties", "type": "date", "required": true, "label_en": "Agreement Date", "label_ur": "معاہدے کی تاریخ"},
+    {"key": "landlord_name", "step": "parties", "type": "text", "required": true, "label_en": "Landlord Full Name", "label_ur": "مالک مکان کا نام"},
+    {"key": "landlord_cnic", "step": "parties", "type": "cnic", "required": true, "label_en": "Landlord CNIC", "label_ur": "مالک مکان کا شناختی کارڈ"},
+    {"key": "tenant_name", "step": "parties", "type": "text", "required": true, "label_en": "Tenant Full Name", "label_ur": "کرایہ دار کا نام"},
+    {"key": "tenant_cnic", "step": "parties", "type": "cnic", "required": true, "label_en": "Tenant CNIC", "label_ur": "کرایہ دار کا شناختی کارڈ"},
+    {"key": "property_address", "step": "property", "type": "textarea", "required": true, "label_en": "Premises Address", "label_ur": "جائیداد کا پتہ"},
+    {"key": "monthly_rent_pkr", "step": "property", "type": "currency_pkr", "required": true, "label_en": "Monthly Rent (PKR)", "label_ur": "ماہانہ کرایہ (روپے)", "validation": {"min": 1000}},
+    {"key": "security_deposit_pkr", "step": "property", "type": "currency_pkr", "required": false, "label_en": "Security Deposit (PKR)", "label_ur": "سیکیورٹی ڈپازٹ (روپے)", "default": 0, "validation": {"min": 0}},
+    {"key": "duration_months", "step": "terms", "type": "number", "required": true, "label_en": "Tenancy Duration (Months)", "label_ur": "کرایہ داری کی مدت (ماہ)", "default": 11, "validation": {"min": 1, "max": 120}},
+    {"key": "notice_days", "step": "terms", "type": "number", "required": true, "label_en": "Termination Notice (Days)", "label_ur": "خاتمے کا نوٹس (دن)", "default": 30, "validation": {"min": 15, "max": 180}}
+  ],
+  "preamble_en": "This Residential Rental Agreement is executed at {{ city }} on {{ agreement_date }} between {{ landlord_name }} (CNIC: {{ landlord_cnic }}, hereinafter the 'Landlord') and {{ tenant_name }} (CNIC: {{ tenant_cnic }}, hereinafter the 'Tenant').",
+  "preamble_ur": "یہ رہائشی کرایہ نامہ بمقام {{ city }} مورخہ {{ agreement_date }} کو {{ landlord_name }} (شناختی کارڈ: {{ landlord_cnic }}، مالک مکان) اور {{ tenant_name }} (شناختی کارڈ: {{ tenant_cnic }}، کرایہ دار) کے درمیان طے پایا۔",
+  "clauses": [
+    {
+      "heading_en": "Premises & Purpose",
+      "heading_ur": "جائیداد اور مقصد",
+      "body_en": "The Landlord lets out the residential premises situated at {{ property_address }} solely for residential use for a period of {{ duration_months }} months.",
+      "body_ur": "مالک مکان جائیداد واقع {{ property_address }} کو {{ duration_months }} ماہ کی مدت کے لیے صرف رہائشی استعمال کے لیے کرایہ دار کے حوالے کرتا ہے۔"
+    },
+    {
+      "heading_en": "Monthly Rent",
+      "heading_ur": "ماہانہ کرایہ",
+      "body_en": "The Tenant shall pay a monthly rent of {{ monthly_rent_pkr }} in advance on or before the 5th day of each calendar month.",
+      "body_ur": "کرایہ دار {{ monthly_rent_pkr }} ماہانہ کرایہ ہر انگریزی ماہ کی 5 تاریخ سے قبل پیشگی ادا کرنے کا پابند ہوگا۔"
+    },
+    {
+      "heading_en": "Security Deposit",
+      "heading_ur": "سیکیورٹی ڈپازٹ",
+      "condition": {"field": "security_deposit_pkr", "op": ">", "value": 0},
+      "body_en": "The Tenant has paid a refundable security deposit of {{ security_deposit_pkr }}, refundable upon peaceful vacation after deducting unpaid utility bills or damages.",
+      "body_ur": "کرایہ دار نے {{ security_deposit_pkr }} بطور قابلِ واپسی سیکیورٹی جمع کروائی ہے جو مکان خالی کرتے وقت بقایا جات منہا کر کے واپس کی جائے گی۔"
+    },
+    {
+      "heading_en": "Termination & Notice",
+      "heading_ur": "معاہدے کا خاتمہ اور نوٹس",
+      "body_en": "Either party may terminate this agreement by serving {{ notice_days }} days prior written notice.",
+      "body_ur": "دونوں فریقین میں سے کوئی بھی {{ notice_days }} دن کا پیشگی تحریری نوٹس دے کر یہ معاہدہ ختم کر سکتا ہے۔"
+    }
+  ]
+}
