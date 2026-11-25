@@ -1,4 +1,5 @@
 import html
+from io import BytesIO
 
 
 def build_document_html(title: str, content: str, language: str = "en") -> str:
@@ -60,14 +61,59 @@ def build_document_html(title: str, content: str, language: str = "en") -> str:
 </html>"""
 
 
+def _generate_pdf_reportlab(title: str, content: str, language: str = "en") -> bytes:
+    from reportlab.lib.colors import HexColor
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+
+    buf = BytesIO()
+    doc = SimpleDocTemplate(
+        buf,
+        pagesize=A4,
+        rightMargin=45,
+        leftMargin=45,
+        topMargin=45,
+        bottomMargin=45,
+    )
+    styles = getSampleStyleSheet()
+
+    title_style = ParagraphStyle(
+        "LexTitle",
+        parent=styles["Heading1"],
+        fontSize=16,
+        leading=20,
+        textColor=HexColor("#0e4d3a"),
+        spaceAfter=12,
+    )
+    body_style = ParagraphStyle(
+        "LexBody",
+        parent=styles["Normal"],
+        fontSize=10,
+        leading=14,
+        textColor=HexColor("#121c18"),
+        spaceAfter=6,
+    )
+
+    story = [Paragraph(html.escape(title), title_style), Spacer(1, 10)]
+    for line in content.split("\n"):
+        text = line.strip()
+        if not text:
+            story.append(Spacer(1, 6))
+        else:
+            story.append(Paragraph(html.escape(text), body_style))
+
+    doc.build(story)
+    return buf.getvalue()
+
+
 def generate_pdf_bytes(title: str, content: str, language: str = "en") -> bytes:
-    html_str = build_document_html(title, content, language)
     try:
         from weasyprint import HTML
 
+        html_str = build_document_html(title, content, language)
         return bytes(HTML(string=html_str).write_pdf())
-    except OSError as exc:
-        raise RuntimeError(
-            "WeasyPrint system libraries (Pango/Cairo) are not available on this host. "
-            "Run via Docker Compose on Linux for full PDF rendering."
-        ) from exc
+    except Exception:
+        # Fallback to pure-Python ReportLab when WeasyPrint native libraries (Pango/Cairo) are missing on Windows
+        return _generate_pdf_reportlab(title, content, language)
+

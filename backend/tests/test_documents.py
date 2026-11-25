@@ -70,3 +70,11 @@ async def test_document_crud_versions_permissions_and_docx_export(client: AsyncC
     )
     assert docx_res.status_code == 200
     assert docx_res.content[:2] == b"PK"  # Valid ZIP/DOCX magic header
+
+    # PDF Export (now supported with fallback on Windows native)
+    pdf_res = await client.get(
+        f"/api/v1/documents/{doc_id}/export/pdf",
+        headers={"Authorization": f"Bearer {token_a}"},
+    )
+    assert pdf_res.status_code == 200
+    assert pdf_res.content[:4] == b"%PDF"
