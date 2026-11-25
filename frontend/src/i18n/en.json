@@ -1,0 +1,83 @@
+{
+  "app": {
+    "name": "LexPK",
+    "tagline": "Pakistani Legal Documents & AI Lawyer Assistant",
+    "disclaimer": "LexPK provides document drafts and general legal information only. It is not a law firm and does not provide legal advice. Templates should be reviewed by a licensed Pakistani advocate before execution.",
+    "notLegalAdvice": "General information only — not legal advice."
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "templates": "Template Library",
+    "documents": "My Documents",
+    "aiLawyer": "AI Lawyer",
+    "aiTools": "AI Document Tools",
+    "advocates": "Ask a Lawyer",
+    "settings": "Settings",
+    "admin": "Admin",
+    "signIn": "Sign In",
+    "signOut": "Sign Out",
+    "searchPlaceholder": "Search templates, documents, or press Ctrl+K..."
+  },
+  "landing": {
+    "badge": "Built for Pakistan's Legal & Business Ecosystem",
+    "heroTitle": "Draft Pakistani Legal Documents in English & Urdu — in Minutes.",
+    "heroSubtitle": "Guided bilingual contracts, stamp-duty and registration checklists, and a statute-grounded AI Lawyer assistant powered by Pakistani law.",
+    "ctaPrimary": "Start Drafting Free",
+    "ctaSecondary": "Explore Templates",
+    "featuresTitle": "Everything a modern Pakistani practice or founder needs",
+    "previewTitle": "Bilingual Side-by-Side Precision",
+    "testimonialsTitle": "Trusted by founders, landlords, and advocates across Pakistan",
+    "pricingTitle": "Simple, transparent pricing in PKR"
+  },
+  "auth": {
+    "signInTitle": "Welcome back to LexPK",
+    "signUpTitle": "Create your LexPK account",
+    "email": "Email address",
+    "password": "Password",
+    "fullName": "Full name",
+    "preferredLanguage": "Preferred language",
+    "role": "Account type",
+    "individual": "Individual / Business",
+    "lawyer": "Licensed Advocate",
+    "forgotPassword": "Forgot password?",
+    "noAccount": "Don't have an account?",
+    "hasAccount": "Already have an account?"
+  },
+  "documents": {
+    "generate": "Generate Document",
+    "drafts": "Drafts",
+    "final": "Finalized",
+    "exportPdf": "Export PDF",
+    "exportDocx": "Export DOCX",
+    "saveDraft": "Save Draft",
+    "finalize": "Finalize Version",
+    "versionHistory": "Version History",
+    "livePreview": "Live Document Preview",
+    "stampDutyReminder": "Stamp Duty & Registration Reminder",
+    "autosaved": "Autosaved",
+    "emptyTitle": "No documents yet",
+    "emptyDesc": "Choose a bilingual template from our library to generate your first Pakistani legal document."
+  },
+  "ai": {
+    "askPlaceholder": "Ask about Contract Act 1872, Punjab Rented Premises Act, Stamp Act 1899...",
+    "send": "Send",
+    "aiGeneratedLabel": "AI-generated — review and edit before using",
+    "acceptAndInsert": "Accept & Insert",
+    "copy": "Copy",
+    "copied": "Copied",
+    "companionTitle": "LexPK Companion",
+    "connectAdvocate": "Connect with a Licensed Advocate"
+  },
+  "common": {
+    "loading": "Loading...",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "save": "Save",
+    "edit": "Edit",
+    "back": "Back",
+    "next": "Next",
+    "english": "English",
+    "urdu": "اردو"
+  }
+}
