@@ -1,6 +1,5 @@
 from functools import lru_cache
 
-from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -15,7 +14,7 @@ class Settings(BaseSettings):
     ENVIRONMENT: str = "development"
     DEBUG: bool = False
     SECRET_KEY: str = "dev-secret-key-change-in-production-32bytes"
-    ALLOWED_ORIGINS: list[str] = ["http://localhost:5173", "http://localhost:3000"]
+    ALLOWED_ORIGINS: str = "http://localhost:5173,http://localhost:3000"
 
     # Database: defaults to local SQLite async for dev/test if PostgreSQL env not set
     DATABASE_URL: str = "sqlite+aiosqlite:///./lexpk.db"
@@ -33,12 +32,12 @@ class Settings(BaseSettings):
     GROQ_TIMEOUT_SECONDS: float = 30.0
     GROQ_MAX_TOKENS: int = 1536
 
-    @field_validator("ALLOWED_ORIGINS", mode="before")
-    @classmethod
-    def parse_origins(cls, v: str | list[str]) -> list[str]:
-        if isinstance(v, str):
-            return [origin.strip() for origin in v.split(",") if origin.strip()]
-        return v
+    @property
+    def cors_origins(self) -> list[str]:
+        val = self.ALLOWED_ORIGINS
+        if isinstance(val, list):
+            return val
+        return [origin.strip() for origin in val.split(",") if origin.strip()]
 
 
 @lru_cache
