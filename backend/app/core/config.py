@@ -27,7 +27,7 @@ class Settings(BaseSettings):
 
     # Groq AI (Backend only)
     GROQ_API_KEY: str = ""
-    GROQ_MODEL: str = "llama-3.3-70b-versatile"
+    GROQ_MODEL: str = "openai/gpt-oss-120b"
     GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
     GROQ_TIMEOUT_SECONDS: float = 30.0
     GROQ_MAX_TOKENS: int = 1536

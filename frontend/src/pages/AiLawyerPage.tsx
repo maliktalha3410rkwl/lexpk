@@ -86,13 +86,19 @@ export function AiLawyerPage() {
             setSessionId(payload.session_id);
             setMessages((prev) => {
               const copy = [...prev];
-              copy[copy.length - 1].citations = payload.citations;
+              copy[copy.length - 1] = {
+                ...copy[copy.length - 1],
+                citations: payload.citations,
+              };
               return copy;
             });
           } else if (payload.type === "delta") {
             setMessages((prev) => {
               const copy = [...prev];
-              copy[copy.length - 1].content += payload.content;
+              copy[copy.length - 1] = {
+                ...copy[copy.length - 1],
+                content: copy[copy.length - 1].content + payload.content,
+              };
               return copy;
             });
           }
