@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { MarkdownText } from "@/components/ui/MarkdownText";
 import { getAccessToken, getApiBase } from "@/lib/api";
 
 interface ChatSession {
@@ -177,7 +178,11 @@ export function AiLawyerPage() {
                   : "me-8 border border-line bg-canvas text-ink"
               }`}
             >
-              <p className="whitespace-pre-wrap leading-relaxed">{m.content || "..."}</p>
+              {m.role === "assistant" ? (
+                <MarkdownText content={m.content || "..."} />
+              ) : (
+                <p className="whitespace-pre-wrap leading-relaxed">{m.content}</p>
+              )}
               {m.citations && m.citations.length > 0 && (
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
                   {m.citations.map((c) => (

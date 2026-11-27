@@ -62,10 +62,27 @@ def build_document_html(title: str, content: str, language: str = "en") -> str:
 
 
 def _generate_pdf_reportlab(title: str, content: str, language: str = "en") -> bytes:
+    from pathlib import Path
+
     from reportlab.lib.colors import HexColor
+    from reportlab.lib.enums import TA_RIGHT
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
+
+    font_name = "Helvetica"
+    if language == "ur":
+        for candidate in [
+            Path("C:/Windows/Fonts/tahoma.ttf"),
+            Path("C:/Windows/Fonts/arial.ttf"),
+            Path("/usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf"),
+        ]:
+            if candidate.exists():
+                pdfmetrics.registerFont(TTFont("LexUnicode", str(candidate)))
+                font_name = "LexUnicode"
+                break
 
     buf = BytesIO()
     doc = SimpleDocTemplate(
@@ -77,22 +94,27 @@ def _generate_pdf_reportlab(title: str, content: str, language: str = "en") -> b
         bottomMargin=45,
     )
     styles = getSampleStyleSheet()
+    extra_align = {"alignment": TA_RIGHT} if language == "ur" else {}
 
     title_style = ParagraphStyle(
         "LexTitle",
         parent=styles["Heading1"],
+        fontName=font_name,
         fontSize=16,
-        leading=20,
+        leading=22,
         textColor=HexColor("#0e4d3a"),
         spaceAfter=12,
+        **extra_align,
     )
     body_style = ParagraphStyle(
         "LexBody",
         parent=styles["Normal"],
+        fontName=font_name,
         fontSize=10,
-        leading=14,
+        leading=15,
         textColor=HexColor("#121c18"),
         spaceAfter=6,
+        **extra_align,
     )
 
     story = [Paragraph(html.escape(title), title_style), Spacer(1, 10)]

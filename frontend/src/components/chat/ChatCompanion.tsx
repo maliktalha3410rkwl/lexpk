@@ -1,10 +1,11 @@
-import { Check, Copy, Gavel, MessageSquare, Send, X } from "lucide-react";
+import { Check, Copy, Gavel, History, MessageSquare, PlusCircle, Send, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useSearchParams } from "react-router-dom";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { getAccessToken, getApiBase } from "@/lib/api";
+import { MarkdownText } from "@/components/ui/MarkdownText";
+import { apiFetch, getAccessToken, getApiBase } from "@/lib/api";
 
 interface ChatMsg {
   role: "user" | "assistant";
@@ -12,20 +13,47 @@ interface ChatMsg {
   citations?: Array<{ act: string; section: string; title: string }>;
 }
 
+interface SessionSummary {
+  id: string;
+  title: string;
+}
+
 export function ChatCompanion() {
   const { t } = useTranslation();
   const location = useLocation();
   const [searchParams] = useSearchParams();
   const activeDocId = searchParams.get("doc") || undefined;
+  const isOnBuilder = location.pathname.startsWith("/app/builder/");
 
   const [open, setOpen] = useState(false);
   const [chatLang, setChatLang] = useState<"en" | "ur">("en");
   const [sessionId, setSessionId] = useState<string | null>(null);
+  const [sessions, setSessions] = useState<SessionSummary[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [input, setInput] = useState("");
   const [streaming, setStreaming] = useState(false);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (open && getAccessToken()) {
+      apiFetch<SessionSummary[]>("/ai/sessions")
+        .then(setSessions)
+        .catch(() => {});
+    }
+  }, [open]);
+
+  const loadSession = async (id: string) => {
+    try {
+      const msgs = await apiFetch<ChatMsg[]>(`/ai/sessions/${id}/messages`);
+      setSessionId(id);
+      setMessages(msgs);
+      setShowHistory(false);
+    } catch {
+      // ignore
+    }
+  };
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -150,17 +178,50 @@ export function ChatCompanion() {
               <Gavel className="h-4 w-4" />
               <span className="text-sm font-semibold">{t("ai.companionTitle")}</span>
             </div>
-            <button
-              onClick={() => setChatLang((l) => (l === "en" ? "ur" : "en"))}
-              className="rounded bg-white/15 px-2 py-0.5 text-xs font-medium hover:bg-white/25"
-            >
-              {chatLang === "en" ? "اردو" : "EN"}
-            </button>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={() => setShowHistory((h) => !h)}
+                aria-label="Conversation history"
+                className="rounded bg-white/15 p-1 hover:bg-white/25"
+              >
+                <History className="h-3.5 w-3.5" />
+              </button>
+              <button
+                onClick={() => setChatLang((l) => (l === "en" ? "ur" : "en"))}
+                className="rounded bg-white/15 px-2 py-0.5 text-xs font-medium hover:bg-white/25"
+              >
+                {chatLang === "en" ? "اردو" : "EN"}
+              </button>
+            </div>
           </div>
 
           <div className="border-b border-line bg-brand-accent/10 px-3 py-1.5 text-[11px] text-ink-muted">
             {t("app.notLegalAdvice")} {activeDocId ? "· Linked to active document" : ""}
           </div>
+
+          {showHistory && (
+            <div className="max-h-36 overflow-y-auto border-b border-line bg-subtle/60 p-2 text-xs">
+              <button
+                onClick={() => {
+                  setSessionId(null);
+                  setMessages([]);
+                  setShowHistory(false);
+                }}
+                className="mb-1 w-full rounded px-2 py-1 text-start font-semibold text-brand hover:bg-surface"
+              >
+                + New Conversation
+              </button>
+              {sessions.map((s) => (
+                <button
+                  key={s.id}
+                  onClick={() => loadSession(s.id)}
+                  className="block w-full truncate rounded px-2 py-1 text-start text-ink-muted hover:bg-surface hover:text-ink"
+                >
+                  {s.title}
+                </button>
+              ))}
+            </div>
+          )}
 
           <div
             dir={chatLang === "ur" ? "rtl" : "ltr"}
@@ -180,7 +241,11 @@ export function ChatCompanion() {
                     : "me-4 border border-line bg-canvas text-ink"
                 }`}
               >
-                <p className="whitespace-pre-wrap leading-relaxed">{m.content || "..."}</p>
+                {m.role === "assistant" ? (
+                  <MarkdownText content={m.content || "..."} />
+                ) : (
+                  <p className="whitespace-pre-wrap leading-relaxed">{m.content}</p>
+                )}
                 {m.citations && m.citations.length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-1">
                     {m.citations.map((c) => (
@@ -191,13 +256,27 @@ export function ChatCompanion() {
                   </div>
                 )}
                 {m.role === "assistant" && m.content && (
-                  <button
-                    onClick={() => copyText(m.content, idx)}
-                    className="mt-2 inline-flex items-center gap-1 text-[11px] text-ink-muted hover:text-ink"
-                  >
-                    {copiedIdx === idx ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
-                    {copiedIdx === idx ? t("ai.copied") : t("ai.copy")}
-                  </button>
+                  <div className="mt-2 flex items-center gap-3">
+                    <button
+                      onClick={() => copyText(m.content, idx)}
+                      className="inline-flex items-center gap-1 text-[11px] text-ink-muted hover:text-ink"
+                    >
+                      {copiedIdx === idx ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+                      {copiedIdx === idx ? t("ai.copied") : t("ai.copy")}
+                    </button>
+                    {isOnBuilder && (
+                      <button
+                        onClick={() =>
+                          window.dispatchEvent(
+                            new CustomEvent("lexpk:insert-clause", { detail: m.content }),
+                          )
+                        }
+                        className="inline-flex items-center gap-1 text-[11px] font-medium text-brand hover:underline"
+                      >
+                        <PlusCircle className="h-3 w-3" /> {t("ai.acceptAndInsert")}
+                      </button>
+                    )}
+                  </div>
                 )}
               </div>
             ))}

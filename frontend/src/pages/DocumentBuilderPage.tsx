@@ -115,6 +115,19 @@ export function DocumentBuilderPage() {
     return () => clearTimeout(timer);
   }, [slug, docLang, formData]);
 
+  // Allow ChatCompanion to insert accepted AI clauses into the open document
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const text = (e as CustomEvent<string>).detail;
+      if (text) {
+        setPreviewText((prev) => `${prev.trimEnd()}\n\n${text}`);
+        pushToast("Inserted AI-generated text — please review before finalizing", "info");
+      }
+    };
+    window.addEventListener("lexpk:insert-clause", handler);
+    return () => window.removeEventListener("lexpk:insert-clause", handler);
+  }, [pushToast]);
+
   // Autosave draft if docId already exists
   useEffect(() => {
     if (!docId || !getAccessToken()) return;

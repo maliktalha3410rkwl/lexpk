@@ -21,6 +21,9 @@ export function AuthPage() {
   const [role, setRole] = useState<"individual" | "lawyer">("individual");
   const [preferredLanguage, setPreferredLanguage] = useState<"en" | "ur">("en");
   const [resetPreview, setResetPreview] = useState<string | null>(null);
+  const [resetToken, setResetToken] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [resetRequested, setResetRequested] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -53,13 +56,24 @@ export function AuthPage() {
         applyDocumentDirection(res.user.preferred_language);
         pushToast("Account created successfully", "success");
         navigate("/app");
-      } else {
+      } else if (!resetRequested) {
         const res = await apiFetch<{ message: string; reset_token_preview?: string }>(
           "/auth/password-reset/request",
           { method: "POST", body: JSON.stringify({ email }) },
         );
         setResetPreview(res.reset_token_preview || null);
+        if (res.reset_token_preview) setResetToken(res.reset_token_preview);
+        setResetRequested(true);
         pushToast(res.message, "info");
+      } else {
+        const res = await apiFetch<{ message: string }>("/auth/password-reset/confirm", {
+          method: "POST",
+          body: JSON.stringify({ token: resetToken, new_password: newPassword }),
+        });
+        pushToast(res.message, "success");
+        setResetRequested(false);
+        setResetPreview(null);
+        setMode("signin");
       }
     } catch (err) {
       pushToast(err instanceof Error ? err.message : "Authentication failed", "error");
@@ -152,6 +166,25 @@ export function AuthPage() {
             </div>
           )}
 
+          {mode === "reset" && resetRequested && (
+            <>
+              <Input
+                label="Reset Token"
+                value={resetToken}
+                onChange={(e) => setResetToken(e.target.value)}
+                required
+              />
+              <Input
+                label="New Password"
+                type="password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                minLength={8}
+                required
+              />
+            </>
+          )}
+
           <Button type="submit" className="w-full" disabled={loading}>
             {loading
               ? t("common.loading")
@@ -159,7 +192,9 @@ export function AuthPage() {
                 ? t("nav.signIn")
                 : mode === "signup"
                   ? t("landing.ctaPrimary")
-                  : "Send Reset Link"}
+                  : resetRequested
+                    ? "Confirm New Password"
+                    : "Send Reset Link"}
           </Button>
         </form>
 
