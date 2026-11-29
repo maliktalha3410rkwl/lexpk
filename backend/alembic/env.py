@@ -13,7 +13,7 @@ if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
 settings = get_settings()
-config.set_main_option("sqlalchemy.url", settings.SYNC_DATABASE_URL)
+config.set_main_option("sqlalchemy.url", settings.postgresql://lexpk_user:yqYTbZF2X8O1LEgNOhZfy4y517q6v2Oh@dpg-dc62ls61egvs73dpdolg-a.ohio-postgres.render.com/lexpk)
 
 target_metadata = Base.metadata
 
